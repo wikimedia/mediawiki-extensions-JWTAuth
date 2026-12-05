@@ -31,11 +31,6 @@ class JWTAuthStore {
 		);
 	}
 
-	/**
-	 * @param string $subject
-	 * @param string $issuer
-	 * @return array
-	 */
 	public function findUser( string $subject, string $issuer ): array {
 		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
 		$row = $dbr->selectRow(
@@ -64,10 +59,6 @@ class JWTAuthStore {
 		}
 	}
 
-	/**
-	 * @param string $username
-	 * @return string|null
-	 */
 	public function getMigratedIdByUserName( string $username ): ?string {
 		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
 		$row = $dbr->selectRow(
@@ -93,10 +84,6 @@ class JWTAuthStore {
 		return null;
 	}
 
-	/**
-	 * @param string $email
-	 * @return array
-	 */
 	public function getMigratedIdByEmail( string $email ): array {
 		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
 		$row = $dbr->selectRow(

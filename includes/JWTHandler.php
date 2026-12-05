@@ -48,27 +48,15 @@ class JWTHandler {
 	];
 
 	/**
-	 * @var JWTAuthSettings The JWT settings object.
-	 */
-	private JWTAuthSettings $jwtSettings;
-
-	/**
-	 * @var LoggerInterface The logger object.
-	 */
-	private LoggerInterface $logger;
-
-	/**
 	 * JWTHandler constructor.
 	 *
 	 * @param JWTAuthSettings $jwtSettings The JWT settings object.
 	 * @param LoggerInterface $logger The logger object.
 	 */
 	public function __construct(
-		JWTAuthSettings $jwtSettings,
-		LoggerInterface $logger
+		private readonly JWTAuthSettings $jwtSettings,
+		private readonly LoggerInterface $logger,
 	) {
-		$this->jwtSettings = $jwtSettings;
-		$this->logger = $logger;
 	}
 
 	/**

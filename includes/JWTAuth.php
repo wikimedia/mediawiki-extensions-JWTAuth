@@ -17,39 +17,20 @@ class JWTAuth extends PluggableAuth {
 	const JWTAUTH_ISSUER_SESSION_KEY = 'JWTAuthIssuer';
 	const JWTAUTH_ATTRIBUTES_SESSION_KEY = 'JWTAuthAttributes';
 
-	private Config $mainConfig;
-	private AuthManager $authManager;
 	private JWTHandler $jwtHandler;
-	private UserIdentityLookup $userIdentityLookup;
-	private JWTAuthStore $jwtAuthStore;
 	private bool $migrateUsersByEmail;
 	private bool $migrateUsersByUserName;
 	private bool $useRealNameAsUserName;
 	private bool $useEmailNameAsUserName;
 
-	/**
-	 * @param Config $mainConfig
-	 * @param AuthManager $authManager
-	 * @param UserIdentityLookup $userIdentityLookup
-	 * @param JWTAuthStore $jwtAuthStore
-	 */
 	public function __construct(
-		Config $mainConfig,
-		AuthManager $authManager,
-		UserIdentityLookup $userIdentityLookup,
-		JWTAuthStore $jwtAuthStore
+		private readonly Config $mainConfig,
+		private readonly AuthManager $authManager,
+		private readonly UserIdentityLookup $userIdentityLookup,
+		private readonly JWTAuthStore $jwtAuthStore,
 	) {
-		$this->mainConfig = $mainConfig;
-		$this->authManager = $authManager;
-		$this->userIdentityLookup = $userIdentityLookup;
-		$this->jwtAuthStore = $jwtAuthStore;
 	}
 
-	/**
-	 * @param string $configId
-	 * @param array $config
-	 * @return void
-	 */
 	public function init( string $configId, array $config ): void {
 		parent::init( $configId, $config );
 		$this->migrateUsersByEmail = $this->getConfigValue( 'MigrateUsersByEmail' );
@@ -206,17 +187,10 @@ class JWTAuth extends PluggableAuth {
 		return true;
 	}
 
-	/**
-	 * @param UserIdentity &$user
-	 */
 	public function deauthenticate( UserIdentity &$user ): void {
 		// intentionally left blank
 	}
 
-	/**
-	 * @param UserIdentity $user
-	 * @return array
-	 */
 	public function getAttributes( UserIdentity $user ): array {
 		return $this->authManager->getRequest()->getSession()->getSecret( self::JWTAUTH_ATTRIBUTES_SESSION_KEY );
 	}
