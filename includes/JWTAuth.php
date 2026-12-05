@@ -6,10 +6,10 @@ use MediaWiki\Config\Config;
 use MediaWiki\Extension\JWTAuth\Models\JWTAuthSettings;
 use MediaWiki\Extension\PluggableAuth\PluggableAuth;
 use MediaWiki\Extension\PluggableAuth\PluggableAuthLogin;
+use MediaWiki\Message\Message;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityLookup;
-use Message;
 
 class JWTAuth extends PluggableAuth {
 	const JWTAUTH_POST_PARAMETER = 'Authorization';
