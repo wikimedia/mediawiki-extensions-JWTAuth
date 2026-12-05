@@ -2,9 +2,14 @@
 
 namespace MediaWiki\Extension\JWTAuth;
 
-use MediaWiki\MediaWikiServices;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 class JWTAuthStore {
+
+	public function __construct(
+		private readonly IConnectionProvider $connectionProvider,
+	) {
+	}
 
 	/**
 	 * @param int $id user id
@@ -12,7 +17,7 @@ class JWTAuthStore {
 	 * @param string $issuer
 	 */
 	public function saveExtraAttributes( int $id, string $subject, string $issuer ): void {
-		$dbw = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY );
+		$dbw = $this->connectionProvider->getPrimaryDatabase();
 		$dbw->upsert(
 			'jwtauth',
 			[
@@ -32,7 +37,7 @@ class JWTAuthStore {
 	}
 
 	public function findUser( string $subject, string $issuer ): array {
-		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
+		$dbr = $this->connectionProvider->getReplicaDatabase();
 		$row = $dbr->selectRow(
 			[
 				'user',
@@ -60,7 +65,7 @@ class JWTAuthStore {
 	}
 
 	public function getMigratedIdByUserName( string $username ): ?string {
-		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
+		$dbr = $this->connectionProvider->getReplicaDatabase();
 		$row = $dbr->selectRow(
 			[
 				'user',
@@ -85,7 +90,7 @@ class JWTAuthStore {
 	}
 
 	public function getMigratedIdByEmail( string $email ): array {
-		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
+		$dbr = $this->connectionProvider->getReplicaDatabase();
 		$row = $dbr->selectRow(
 			[
 				'user',
