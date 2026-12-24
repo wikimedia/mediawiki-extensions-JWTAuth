@@ -1,0 +1,10 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"jwtauth-desc": "JWT تے مبنی SSO راہیں لاگ ان تھیوݨ دی اجازت ݙیوو۔",
+	"jwtauth-invalid-jwt": "JWT پیرامیٹر درست کائنی لگدا",
+	"jwtauth-invalid-username": "JWT وچ غلط ورتݨ آلا ناں ہے"
+}
